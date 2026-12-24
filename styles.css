@@ -226,7 +226,7 @@ body.dark-page .back-btn:hover {
 /* Home Side-by-Side Rounded Sub-Brand Cards */
 .sb-index-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   align-items: stretch;
 }
@@ -303,6 +303,27 @@ body.dark-page .back-btn:hover {
   box-shadow: 6px 6px 0 rgba(17, 17, 17, 0.08);
 }
 
+.sb-emblem.fotofalls {
+  position: relative;
+  border-radius: 24px 24px 24px 6px;
+  background: linear-gradient(145deg, #e0eee9, #b5d5d0);
+  color: #204c51;
+  box-shadow: 0 12px 28px rgba(32, 76, 81, 0.16);
+}
+.sb-emblem.fotofalls::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(32, 76, 81, 0.24);
+  border-radius: 50%;
+}
+.sb-emblem.fotofalls::after {
+  content: 'F';
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
 .sb-row:hover .sb-emblem {
   transform: scale(1.08) rotate(-3deg);
 }
@@ -318,6 +339,10 @@ body.dark-page .back-btn:hover {
 
 .sb-row:hover .sb-emblem.frames {
   box-shadow: 9px 14px 24px rgba(17, 17, 17, 0.16);
+}
+
+.sb-row:hover .sb-emblem.fotofalls {
+  box-shadow: 0 20px 38px rgba(32, 76, 81, 0.28);
 }
 
 .sb-row-copy {
@@ -571,6 +596,7 @@ body.dark-page .back-btn:hover {
 .sb-row:nth-child(1) { animation-delay: 0.42s; }
 .sb-row:nth-child(2) { animation-delay: 0.56s; }
 .sb-row:nth-child(3) { animation-delay: 0.7s; }
+.sb-row:nth-child(4) { animation-delay: 0.84s; }
 @keyframes rowReveal {
   to { opacity: 1; transform: translateY(0); }
 }
@@ -598,6 +624,7 @@ body.dark-page .back-btn:hover {
 .sb-emblem.studio { animation: bobA 5.2s ease-in-out infinite; }
 .sb-emblem.darkmagic { animation: bobB 6s ease-in-out infinite 0.6s; }
 .sb-emblem.frames { animation: bobA 5.8s ease-in-out infinite 1.2s; }
+.sb-emblem.fotofalls { animation: bobB 5.6s ease-in-out infinite 0.9s; }
 .sb-row:hover .sb-emblem {
   animation-play-state: paused;
   transform: scale(1.1) rotate(-4deg);
@@ -695,6 +722,12 @@ body.dark-page .back-btn:hover {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .sb-index-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FotoFalls | WE. – The Art House</title>
+    <meta name="description" content="FotoFalls is a WE. product concept for private event galleries and AI-assisted photo discovery." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .fotofalls-page { background: var(--bg); color: var(--ink); }
+      .ff-hero { padding: clamp(52px, 8vw, 104px) 0 clamp(56px, 8vw, 96px); }
+      .ff-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.92fr); gap: clamp(36px, 6vw, 84px); align-items: center; }
+      .ff-kicker, .ff-section-label { color: var(--mute); font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+      .ff-kicker::before { content: ''; display: inline-block; width: 22px; height: 1px; margin: 0 10px 3px 0; background: #4b817b; }
+      .ff-title { max-width: 11ch; margin: 18px 0; font-size: clamp(46px, 6.7vw, 82px); line-height: 0.98; letter-spacing: -0.065em; }
+      .ff-title em { color: #4b817b; font-style: normal; }
+      .ff-lead { max-width: 52ch; margin: 0; color: var(--ink-soft); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.7; }
+      .ff-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .ff-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 600; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+      .ff-button:hover { transform: translateY(-2px); }
+      .ff-button.primary { background: var(--ink); color: var(--bg); }
+      .ff-button.primary:hover { background: #315f5b; border-color: #315f5b; }
+      .ff-button.secondary { background: transparent; }
+      .ff-button.secondary:hover { background: var(--bg-alt); }
+      .ff-status { display: flex; align-items: flex-start; gap: 9px; max-width: 48ch; margin-top: 24px; color: var(--mute); font-size: 12px; line-height: 1.6; }
+      .ff-status-dot { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 4px; border-radius: 50%; background: #c1844b; }
+      .ff-gallery-demo { padding: 12px; border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(145deg, #e8e3d8, #dcebe6); box-shadow: 0 28px 72px rgba(17, 17, 17, 0.1); }
+      .ff-demo-top { display: flex; justify-content: space-between; gap: 12px; padding: 8px 8px 14px; color: #63716b; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; }
+      .ff-demo-brand { color: #244e4a; font-size: 12px; letter-spacing: 0; }
+      .ff-gallery-screen { overflow: hidden; border: 1px solid rgba(17, 17, 17, 0.08); border-radius: 20px; background: #fffefd; }
+      .ff-cover { position: relative; height: clamp(190px, 25vw, 270px); background: #d7d0c3; }
+      .ff-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .ff-cover-caption { position: absolute; right: 12px; bottom: 12px; left: 12px; display: flex; justify-content: space-between; gap: 8px; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7); }
+      .ff-gallery-content { padding: 18px 20px 20px; }
+      .ff-gallery-tag { color: #60736c; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; }
+      .ff-gallery-content h2 { margin: 7px 0 3px; font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -0.04em; }
+      .ff-gallery-content p { margin: 0; color: var(--mute); font-size: 12px; }
+      .ff-gallery-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: #4d6862; font-size: 11px; font-weight: 600; }
+      .ff-qr-sample { width: 36px; height: 36px; border: 4px solid #fff; outline: 1px solid var(--line); background: repeating-conic-gradient(#234e49 0 25%, #fffefd 0 50%) 0 0 / 8px 8px; }
+      .ff-demo-note { margin: 10px 4px 0; color: #68756f; font-size: 10px; text-align: center; }
+      .ff-section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+      .ff-section-heading { max-width: 680px; margin-bottom: 32px; }
+      .ff-section-heading h2 { margin: 10px 0 12px; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.05em; }
+      .ff-section-heading p { max-width: 58ch; margin: 0; color: var(--mute); line-height: 1.7; }
+      .ff-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .ff-feature { min-height: 190px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+      .ff-feature-number { color: #4b817b; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; }
+      .ff-feature h3 { margin: 25px 0 8px; font-size: 19px; letter-spacing: -0.03em; }
+      .ff-feature p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.65; }
+      .ff-concept { padding: clamp(32px, 5vw, 52px); border-radius: 28px; background: #1b2926; color: #f8f5ee; }
+      .ff-concept h2 { max-width: 15ch; margin: 10px 0 12px; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.05em; }
+      .ff-concept p { max-width: 62ch; margin: 0; color: rgba(248, 245, 238, 0.76); line-height: 1.7; }
+      .ff-concept .ff-section-label { color: #a7c7bd; }
+      .ff-concept .ff-button { margin-top: 24px; border-color: #f8f5ee; color: #f8f5ee; }
+      .ff-concept .ff-button:hover { background: #f8f5ee; color: #1b2926; }
+      @media (max-width: 900px) { .ff-hero-grid { grid-template-columns: 1fr; } .ff-gallery-demo { max-width: 600px; } }
+      @media (max-width: 720px) { .ff-feature-grid { grid-template-columns: 1fr; } .ff-feature { min-height: 0; } .ff-feature h3 { margin-top: 16px; } }
+      @media (prefers-reduced-motion: reduce) { .ff-button { transition: none; } }
+    </style>
+  </head>
+  <body class="fotofalls-page">
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="fotofalls.html" class="active" aria-current="page">FotoFalls</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="ff-hero">
+        <div class="wrap ff-hero-grid">
+          <div>
+            <span class="ff-kicker">A WE. PHOTO-SHARING CONCEPT</span>
+            <h1 class="ff-title">Everyone finds <em>their</em> moment.</h1>
+            <p class="ff-lead">FotoFalls imagines a more personal way to share event photography: one private gallery, smart photo discovery, and an easy way for guests to find the moments they are part of.</p>
+            <div class="ff-actions">
+              <a class="ff-button primary" href="#how-it-works">Explore the idea</a>
+              <a class="ff-button secondary" href="contact.html">Talk to WE.</a>
+            </div>
+            <p class="ff-status"><span class="ff-status-dot" aria-hidden="true"></span><span><strong>Concept preview.</strong> AI matching and hosted event galleries are not connected yet.</span></p>
+          </div>
+
+          <div class="ff-gallery-demo" aria-label="Illustrative FotoFalls gallery concept">
+            <div class="ff-demo-top"><span class="ff-demo-brand">FotoFalls</span><span>GALLERY CONCEPT</span></div>
+            <div class="ff-gallery-screen">
+              <div class="ff-cover">
+                <img src="images/3sstudio-wedding.jpg" alt="Sample wedding photograph from the WE.3SSTUDIO collection" loading="eager" />
+                <div class="ff-cover-caption"><span>WE.3SSTUDIO · SAMPLE PHOTO</span><span>01 / 01</span></div>
+              </div>
+              <div class="ff-gallery-content">
+                <span class="ff-gallery-tag">PRIVATE EVENT GALLERY</span>
+                <h2>One day. Every story.</h2>
+                <p>A considered home for the moments worth sharing.</p>
+                <div class="ff-gallery-bottom"><span>One link · Guest-friendly · Brand-ready</span><span class="ff-qr-sample" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <p class="ff-demo-note">Illustrative interface · QR pattern is decorative, not scannable</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ff-section" id="how-it-works">
+        <div class="wrap">
+          <div class="ff-section-heading">
+            <span class="ff-section-label">THE IDEA</span>
+            <h2>From camera roll to shared story.</h2>
+            <p>FotoFalls is being shaped around the way people actually experience a celebration: together, on their phones, looking for the moments they want to keep.</p>
+          </div>
+          <div class="ff-feature-grid">
+            <article class="ff-feature">
+              <span class="ff-feature-number">01 · GATHER</span>
+              <h3>One event gallery</h3>
+              <p>Bring the photographer's collection and guest contributions into one thoughtfully arranged event space.</p>
+            </article>
+            <article class="ff-feature">
+              <span class="ff-feature-number">02 · DISCOVER</span>
+              <h3>Find your moments</h3>
+              <p>AI-assisted discovery is planned to help guests get to their photos without endless scrolling.</p>
+            </article>
+            <article class="ff-feature">
+              <span class="ff-feature-number">03 · SHARE</span>
+              <h3>One simple way in</h3>
+              <p>A private event link or QR makes it easier to open the gallery, save favourites, and share the celebration.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ff-section">
+        <div class="wrap">
+          <div class="ff-concept">
+            <span class="ff-section-label">BUILT BY WE. THE ART HOUSE</span>
+            <h2>A new way to keep the whole celebration close.</h2>
+            <p>This page is a visual product concept. Uploads, AI photo matching, private gallery links, and QR destinations need a backend and are not active in this static preview.</p>
+            <a class="ff-button" href="contact.html">Contact the team</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="fotofalls.html">FotoFalls</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>
