@@ -304,25 +304,12 @@ body.dark-page .back-btn:hover {
 }
 
 .sb-emblem.fotofalls {
-  position: relative;
-  border-radius: 24px 24px 24px 6px;
-  background: linear-gradient(145deg, #e0eee9, #b5d5d0);
-  color: #204c51;
-  box-shadow: 0 12px 28px rgba(32, 76, 81, 0.16);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.1);
 }
-.sb-emblem.fotofalls::before {
-  content: '';
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(32, 76, 81, 0.24);
-  border-radius: 50%;
-}
-.sb-emblem.fotofalls::after {
-  content: 'F';
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-}
+.sb-emblem.fotofalls img { object-fit: cover; }
 
 .sb-row:hover .sb-emblem {
   transform: scale(1.08) rotate(-3deg);
@@ -342,7 +329,7 @@ body.dark-page .back-btn:hover {
 }
 
 .sb-row:hover .sb-emblem.fotofalls {
-  box-shadow: 0 20px 38px rgba(32, 76, 81, 0.28);
+  box-shadow: 0 20px 38px rgba(17, 17, 17, 0.18);
 }
 
 .sb-row-copy {

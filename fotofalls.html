@@ -28,8 +28,8 @@
       .ff-status { display: flex; align-items: flex-start; gap: 9px; max-width: 48ch; margin-top: 24px; color: var(--mute); font-size: 12px; line-height: 1.6; }
       .ff-status-dot { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 4px; border-radius: 50%; background: #c1844b; }
       .ff-gallery-demo { padding: 12px; border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(145deg, #e8e3d8, #dcebe6); box-shadow: 0 28px 72px rgba(17, 17, 17, 0.1); }
-      .ff-demo-top { display: flex; justify-content: space-between; gap: 12px; padding: 8px 8px 14px; color: #63716b; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; }
-      .ff-demo-brand { color: #244e4a; font-size: 12px; letter-spacing: 0; }
+      .ff-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 14px; color: #63716b; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; }
+      .ff-demo-brand { display: block; width: 72px; height: 72px; border-radius: 12px; background: var(--bg); object-fit: cover; }
       .ff-gallery-screen { overflow: hidden; border: 1px solid rgba(17, 17, 17, 0.08); border-radius: 20px; background: #fffefd; }
       .ff-cover { position: relative; height: clamp(190px, 25vw, 270px); background: #d7d0c3; }
       .ff-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -92,7 +92,7 @@
           </div>
 
           <div class="ff-gallery-demo" aria-label="Illustrative FotoFalls gallery concept">
-            <div class="ff-demo-top"><span class="ff-demo-brand">FotoFalls</span><span>GALLERY CONCEPT</span></div>
+            <div class="ff-demo-top"><img class="ff-demo-brand" src="images/fotofalls-logo.jpg" alt="FotoFalls logo" /><span>GALLERY CONCEPT</span></div>
             <div class="ff-gallery-screen">
               <div class="ff-cover">
                 <img src="images/3sstudio-wedding.jpg" alt="Sample wedding photograph from the WE.3SSTUDIO collection" loading="eager" />
