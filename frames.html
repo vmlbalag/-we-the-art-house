@@ -32,8 +32,33 @@
       .fp-price { font-size: 28px; font-weight: 700; color: var(--ink); }
       .fp-gst { font-size: 12px; color: var(--mute); font-weight: 500; }
       .fp-note { margin: 20px 0 0; font-size: 13px; color: var(--mute); }
+      .frame-sample-gallery {
+        position: absolute;
+        inset: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .frame-sample-gallery img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .frame-sample img {
+        object-fit: contain;
+        padding: 8px;
+        background: var(--bg-alt);
+      }
       @media (max-width: 900px) { .frame-price-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 560px) { .frame-price-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) {
+        .frame-price-grid { grid-template-columns: 1fr; }
+        .frame-sample-gallery { inset: 16px; gap: 8px; }
+        .frame-sample-gallery img, .frame-sample img { padding: 4px; }
+      }
     </style>
   </head>
   <body>
@@ -68,11 +93,11 @@
             </div>
             <p class="division-email">Frames and gifts: <a href="mailto:mail.weframes@gmail.com">mail.weframes@gmail.com</a></p>
           </div>
-          <div class="photo-slot">
-            <span class="photo-slot-frame"></span>
-            <div class="photo-slot-meta">
-              <span class="photo-slot-tag">WE.FRAMES</span>
-              <span class="photo-slot-caption">Your frame or gift photo here</span>
+          <div class="photo-slot" role="group" aria-label="WE.FRAMES sample designs">
+            <div class="frame-sample-gallery">
+              <img src="images/frame-sample-3.jpg" alt="Sample collage photo displayed in a black frame" />
+              <img src="images/frame-sample-2.jpg" alt="Sample family photo displayed in a white frame" />
+              <img src="images/frame-sample-1.jpg" alt="Sample wedding portrait displayed in a dark frame" />
             </div>
           </div>
         </div>
@@ -103,17 +128,17 @@
           <h2 style="font-size:clamp(30px,3.6vw,46px);">Frames &amp; gifts</h2>
           <div class="work-grid">
             <div class="work-tile">
-              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">PHOTO FRAMES</span><span class="photo-slot-caption">Frame photo here</span></div></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-2.jpg" alt="Sample family photo displayed in a white frame" loading="lazy" decoding="async" /></div>
               <h3>Photo Frames</h3>
               <p>From ₹499 + GST (18%)</p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">RESIN FRAMES</span><span class="photo-slot-caption">Resin frame photo here</span></div></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-3.jpg" alt="Sample collage photo displayed in a black frame" loading="lazy" decoding="async" /></div>
               <h3>Resin Frames</h3>
               <p>Preserved keepsakes &amp; gifts · + GST (18%)</p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">CUSTOM GIFTS</span><span class="photo-slot-caption">Gift photo here</span></div></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-1.jpg" alt="Sample wedding portrait displayed in a dark frame" loading="lazy" decoding="async" /></div>
               <h3>Custom Gifts</h3>
               <p>Personalized picture gifts · + GST (18%)</p>
             </div>
