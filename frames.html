@@ -55,33 +55,62 @@
         padding: 8px;
         background: var(--bg-alt);
       }
-      .gift-sample-pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        width: 100%;
-        height: 100%;
-        padding: 8px;
-        background: var(--bg-alt);
-      }
-      .photo-slot.has-img.gift-sample-pair img {
+      .gift-carousel { position: relative; padding: 0; }
+      .gift-carousel-track { display: flex; height: 100%; transition: transform 0.55s var(--ease); }
+      .gift-carousel-slide { display: grid; place-items: center; height: 100%; min-width: 0; margin: 0; padding: 8px; }
+      .photo-slot.has-img .gift-carousel-slide img {
         display: block;
         width: 100%;
         height: 100%;
-        min-width: 0;
         object-fit: contain;
         padding: 4px;
         background: var(--card);
         border: 1px solid var(--line);
+      }
+      .gift-carousel-controls {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .gift-carousel-control {
+        display: grid;
+        place-items: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid rgba(248, 245, 238, 0.5);
+        background: rgba(17, 17, 17, 0.84);
+        color: var(--bg);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .gift-carousel-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .gift-carousel-status {
+        min-width: 48px;
+        padding: 4px 8px;
+        background: rgba(248, 245, 238, 0.94);
+        color: var(--ink);
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
       }
       @media (max-width: 900px) { .frame-price-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 560px) {
         .frame-price-grid { grid-template-columns: 1fr; }
         .frame-sample-gallery { inset: 16px; gap: 8px; }
         .frame-sample-gallery img, .frame-sample img { padding: 4px; }
-        .gift-sample-pair { gap: 4px; padding: 4px; }
-        .photo-slot.has-img.gift-sample-pair img { padding: 2px; }
+        .gift-carousel-slide { padding: 4px; }
+        .gift-carousel-controls { left: 6px; right: 6px; bottom: 6px; gap: 4px; }
+        .gift-carousel-control { min-width: 30px; height: 30px; padding: 0 6px; }
+        .gift-carousel-status { min-width: 40px; padding: 4px 6px; }
       }
+      @media (prefers-reduced-motion: reduce) { .gift-carousel-track { transition: none; } }
     </style>
   </head>
   <body>
@@ -161,9 +190,14 @@
               <p>Preserved keepsakes &amp; gifts · + GST (18%)</p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot has-img gift-sample-pair" role="group" aria-label="Custom gift samples">
-                <img src="images/gift-standee.jpg" alt="Personalized couple photo standee on a grass backdrop" loading="lazy" decoding="async" />
-                <img src="images/gift-acrylic-frame.jpg" alt="Illuminated acrylic wedding photo frame on a wooden base" loading="lazy" decoding="async" />
+              <div class="photo-slot has-img gift-carousel" id="giftCarousel" role="region" aria-roledescription="carousel" aria-label="Custom gift photos">
+                <div class="gift-carousel-track" id="giftCarouselTrack"></div>
+                <div class="gift-carousel-controls">
+                  <button type="button" class="gift-carousel-control" id="giftCarouselPrev" aria-label="Previous gift photo">‹</button>
+                  <span class="gift-carousel-status" id="giftCarouselStatus" aria-live="off">1 / 2</span>
+                  <button type="button" class="gift-carousel-control" id="giftCarouselToggle" aria-label="Pause custom gift slideshow" aria-pressed="false">Pause</button>
+                  <button type="button" class="gift-carousel-control" id="giftCarouselNext" aria-label="Next gift photo">›</button>
+                </div>
               </div>
               <h3>Custom Gifts</h3>
               <p>Personalized picture gifts · + GST (18%)</p>
@@ -227,6 +261,84 @@
       }
 
       renderFrames(1);
+      (() => {
+        // Register each image file here; slide sizing and controls adapt to the list.
+        const photos = [
+          { src: 'images/gift-standee.jpg', alt: 'Personalized couple photo standee on a grass backdrop' },
+          { src: 'images/gift-acrylic-frame.jpg', alt: 'Illuminated acrylic wedding photo frame on a wooden base' },
+        ];
+        const carousel = document.getElementById('giftCarousel');
+        const track = document.getElementById('giftCarouselTrack');
+        const status = document.getElementById('giftCarouselStatus');
+        const previous = document.getElementById('giftCarouselPrev');
+        const next = document.getElementById('giftCarouselNext');
+        const toggle = document.getElementById('giftCarouselToggle');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let current = 0;
+        let timer = null;
+        let paused = reducedMotion.matches;
+        let interactionPaused = false;
+
+        track.style.width = `${photos.length * 100}%`;
+        photos.forEach((photo, index) => {
+          const slide = document.createElement('figure');
+          slide.className = 'gift-carousel-slide';
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', 'slide');
+          slide.setAttribute('aria-label', `Gift sample ${index + 1} of ${photos.length}`);
+          slide.style.flexBasis = `${100 / photos.length}%`;
+
+          const image = document.createElement('img');
+          image.src = photo.src;
+          image.alt = photo.alt;
+          image.loading = index === 0 ? 'eager' : 'lazy';
+          image.decoding = 'async';
+          slide.appendChild(image);
+          track.appendChild(slide);
+        });
+
+        const slides = Array.from(track.children);
+        function showSlide(index, announce) {
+          current = (index + photos.length) % photos.length;
+          track.style.transform = `translateX(-${current * (100 / photos.length)}%)`;
+          status.textContent = `${current + 1} / ${photos.length}`;
+          status.setAttribute('aria-live', announce ? 'polite' : 'off');
+          slides.forEach((slide, slideIndex) => {
+            slide.setAttribute('aria-hidden', slideIndex === current ? 'false' : 'true');
+          });
+        }
+
+        function updateToggle() {
+          toggle.textContent = paused ? 'Play' : 'Pause';
+          toggle.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} custom gift slideshow`);
+          toggle.setAttribute('aria-pressed', String(paused));
+        }
+
+        function syncAutoplay() {
+          if (timer !== null) window.clearInterval(timer);
+          timer = null;
+          if (photos.length < 2 || paused || interactionPaused || document.hidden) return;
+          timer = window.setInterval(() => showSlide(current + 1, false), 5000);
+        }
+
+        showSlide(0, false);
+        updateToggle();
+        previous.hidden = next.hidden = toggle.hidden = photos.length < 2;
+        previous.addEventListener('click', () => { showSlide(current - 1, true); syncAutoplay(); });
+        next.addEventListener('click', () => { showSlide(current + 1, true); syncAutoplay(); });
+        toggle.addEventListener('click', () => { paused = !paused; updateToggle(); syncAutoplay(); });
+        carousel.addEventListener('mouseenter', () => { interactionPaused = true; syncAutoplay(); });
+        carousel.addEventListener('mouseleave', () => { interactionPaused = false; syncAutoplay(); });
+        carousel.addEventListener('focusin', () => { interactionPaused = true; syncAutoplay(); });
+        carousel.addEventListener('focusout', (event) => {
+          if (!carousel.contains(event.relatedTarget)) {
+            interactionPaused = false;
+            syncAutoplay();
+          }
+        });
+        document.addEventListener('visibilitychange', syncAutoplay);
+        syncAutoplay();
+      })();
       document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
     </script>
   </body>
