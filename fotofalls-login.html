@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer sign in | FotoFalls</title>
+    <meta name="description" content="Explore the FotoFalls customer sign-in and account experience preview." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .ff-account-page { min-height: 100vh; background: #f8f5ee; color: #172421; }
+      .ff-account-header { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 20px; padding: 12px clamp(20px, 5vw, 72px); border-bottom: 1px solid #ded8ce; background: rgba(248, 245, 238, 0.96); }
+      .ff-account-logo { display: inline-flex; align-items: center; gap: 11px; color: #172421; font-size: 15px; font-weight: 700; }
+      .ff-account-logo img { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; }
+      .ff-account-back { color: #52645c; font-size: 12px; font-weight: 600; text-decoration: none; }
+      .ff-account-back:hover { color: #183d39; text-decoration: underline; text-underline-offset: 4px; }
+      .ff-account-back:focus-visible, .ff-account-mode:focus-visible, .ff-demo-link:focus-visible, .ff-account-footer a:focus-visible { outline: 2px solid #bd7658; outline-offset: 4px; }
+      .ff-account-layout { display: grid; width: min(1180px, calc(100% - 48px)); min-height: 660px; grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr); grid-template-areas: "story panel"; align-items: center; gap: clamp(36px, 7vw, 92px); margin: 0 auto; padding: clamp(36px, 6vw, 76px) 0; }
+      .ff-account-story { position: relative; min-height: 510px; grid-area: story; padding: clamp(30px, 5vw, 58px); overflow: hidden; border: 1px solid #dfe4dc; border-radius: 28px; background: #e9eee7; }
+      .ff-account-eyebrow { color: #57716a; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+      .ff-account-story h1 { max-width: 11ch; margin: 19px 0 14px; font-size: clamp(42px, 5vw, 64px); line-height: 0.98; letter-spacing: -0.065em; }
+      .ff-account-story h1 em { color: #42736b; font-style: normal; }
+      .ff-account-story > p { max-width: 44ch; margin: 0; color: #53645e; font-size: 15px; line-height: 1.75; }
+      .ff-account-points { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; color: #40574f; font-size: 12px; list-style: none; }
+      .ff-account-points li::before { margin-right: 9px; color: #bd7658; content: "—"; }
+      .ff-account-photo { position: absolute; right: 28px; bottom: 26px; width: min(44%, 255px); height: 176px; overflow: hidden; border: 7px solid rgba(255, 254, 253, 0.82); border-radius: 18px; box-shadow: 0 18px 42px rgba(25, 55, 49, 0.15); transform: rotate(2deg); }
+      .ff-account-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .ff-account-photo figcaption { position: absolute; right: 8px; bottom: 8px; left: 8px; color: #fff; font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-shadow: 0 1px 5px #172421; }
+      .ff-account-panel { grid-area: panel; padding: clamp(26px, 4vw, 42px); border: 1px solid #e2ddd4; border-radius: 24px; background: #fffefd; box-shadow: 0 22px 65px rgba(39, 51, 45, 0.08); }
+      .ff-account-panel .ff-account-eyebrow { color: #987154; }
+      .ff-account-panel h2 { margin: 13px 0 9px; font-size: clamp(29px, 3vw, 36px); letter-spacing: -0.05em; }
+      .ff-account-intro { margin: 0; color: #687870; font-size: 13px; line-height: 1.65; }
+      .ff-account-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 25px 0 20px; padding: 4px; border-radius: 12px; background: #f1eee7; }
+      .ff-account-mode { min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: #63736d; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
+      .ff-account-mode[aria-pressed="true"] { background: #fffefd; color: #183d39; box-shadow: 0 2px 8px rgba(39, 51, 45, 0.08); }
+      .ff-account-notice { margin: 0; padding: 14px; border: 1px solid #dfe6dc; border-radius: 12px; background: #f3f6f0; color: #53645e; font-size: 12px; line-height: 1.65; }
+      .ff-account-notice strong { display: block; margin-bottom: 3px; color: #315f58; }
+      .ff-demo-link { display: flex; min-height: 48px; align-items: center; justify-content: center; margin-top: 18px; padding: 0 18px; border: 1px solid #183d39; border-radius: 999px; background: #183d39; color: #fffefd; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; transition: background-color 0.2s ease, transform 0.2s ease; }
+      .ff-demo-link:hover { transform: translateY(-2px); background: #315f58; }
+      .ff-account-footnote { margin: 14px 0 0; color: #7a8982; font-size: 10px; line-height: 1.6; text-align: center; }
+      .ff-account-footer { padding: 18px 24px 28px; color: #758078; font-size: 10px; text-align: center; }
+      .ff-account-footer a { color: #52645c; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 860px) { .ff-account-layout { max-width: 620px; grid-template-columns: 1fr; grid-template-areas: "panel" "story"; gap: 20px; } .ff-account-story { min-height: 430px; } }
+      @media (max-width: 520px) { .ff-account-header { min-height: 64px; } .ff-account-layout { width: calc(100% - 28px); padding: 20px 0 28px; } .ff-account-panel { padding: 24px 20px; } .ff-account-story { min-height: 460px; padding: 28px 24px; } .ff-account-photo { right: 20px; bottom: 20px; width: 60%; height: 155px; } .ff-account-story h1 { font-size: 44px; } .ff-account-back { font-size: 11px; } }
+      @media (prefers-reduced-motion: reduce) { .ff-demo-link { transition: none; } }
+    </style>
+  </head>
+  <body class="ff-account-page">
+    <header class="ff-account-header">
+      <a class="ff-account-logo" href="fotofalls.html"><img src="images/fotofalls-logo.jpg" alt="" />FotoFalls</a>
+      <a class="ff-account-back" href="fotofalls.html">Back to FotoFalls</a>
+    </header>
+    <main class="ff-account-layout">
+      <section class="ff-account-story" aria-labelledby="ff-story-title">
+        <span class="ff-account-eyebrow">YOUR CELEBRATION, TOGETHER</span>
+        <h1 id="ff-story-title">Your moments, <em>all in one place.</em></h1>
+        <p>A calm, private-feeling home for the photos you want to find, keep, and revisit with the people who were there.</p>
+        <ul class="ff-account-points">
+          <li>One gallery for every celebration</li>
+          <li>Find the moments you are part of</li>
+          <li>Keep favourite memories close</li>
+        </ul>
+        <figure class="ff-account-photo">
+          <img src="images/3sstudio-wedding.jpg" alt="Illustrative sample wedding photograph from WE.3SSTUDIO" />
+          <figcaption>ILLUSTRATIVE SAMPLE PHOTO</figcaption>
+        </figure>
+      </section>
+      <section class="ff-account-panel" aria-labelledby="ff-auth-title">
+        <span class="ff-account-eyebrow">FOTOFALLS · CUSTOMER PORTAL</span>
+        <h2 id="ff-auth-title">Welcome back.</h2>
+        <p class="ff-account-intro" id="ff-auth-description">Sign in to revisit the celebrations and photos shared with you.</p>
+        <div class="ff-account-modes" role="group" aria-label="Choose account action">
+          <button class="ff-account-mode" type="button" data-auth-mode="signin" aria-pressed="true">Sign in</button>
+          <button class="ff-account-mode" type="button" data-auth-mode="signup" aria-pressed="false">Create account</button>
+        </div>
+        <p class="ff-account-notice" id="ff-auth-notice" aria-live="polite">
+          <strong>Preview mode</strong>
+          Sign-in is not connected yet. This demo does not request, store, or send account details.
+        </p>
+        <a class="ff-demo-link" href="fotofalls-dashboard.html">Open the sample customer dashboard</a>
+        <p class="ff-account-footnote">The dashboard contains illustrative sample galleries only. It is not a private account.</p>
+      </section>
+    </main>
+    <footer class="ff-account-footer">A WE. The Art House product concept · <a href="contact.html">Contact the team</a></footer>
+    <script>
+      const authModes = document.querySelectorAll('[data-auth-mode]');
+      const authTitle = document.getElementById('ff-auth-title');
+      const authDescription = document.getElementById('ff-auth-description');
+      const authNotice = document.getElementById('ff-auth-notice');
+
+      authModes.forEach((modeButton) => {
+        modeButton.addEventListener('click', () => {
+          const isSignUp = modeButton.dataset.authMode === 'signup';
+          authModes.forEach((button) => button.setAttribute('aria-pressed', String(button === modeButton)));
+          authTitle.textContent = isSignUp ? 'Join FotoFalls.' : 'Welcome back.';
+          authDescription.textContent = isSignUp
+            ? 'Create an account to keep your shared event galleries together.'
+            : 'Sign in to revisit the celebrations and photos shared with you.';
+          authNotice.innerHTML = isSignUp
+            ? '<strong>Account creation is not connected</strong>This preview does not create accounts or request, store, or send personal details.'
+            : '<strong>Preview mode</strong>Sign-in is not connected yet. This demo does not request, store, or send account details.';
+        });
+      });
+    </script>
+  </body>
+</html>

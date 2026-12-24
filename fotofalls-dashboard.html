@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your moments | FotoFalls Demo</title>
+    <meta name="description" content="Preview the FotoFalls customer dashboard with illustrative sample galleries." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .ff-dashboard-page { min-height: 100vh; background: #f6f5f0; color: #172421; }
+      .ff-dash-topbar { position: sticky; z-index: 3; top: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px clamp(18px, 3vw, 42px); border-bottom: 1px solid #e2ddd4; background: rgba(255, 254, 253, 0.96); }
+      .ff-dash-brand { display: inline-flex; align-items: center; gap: 10px; color: #172421; font-size: 14px; font-weight: 700; text-decoration: none; }
+      .ff-dash-brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+      .ff-dash-user { display: flex; align-items: center; gap: 14px; }
+      .ff-demo-badge { padding: 7px 10px; border: 1px solid #dbe5dc; border-radius: 999px; background: #eef4ed; color: #315f58; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+      .ff-dash-exit { color: #52645c; font-size: 11px; font-weight: 600; text-decoration: none; }
+      .ff-dash-exit:hover { color: #183d39; text-decoration: underline; text-underline-offset: 4px; }
+      .ff-dash-exit:focus-visible, .ff-side-link:focus-visible, .ff-gallery-link:focus-visible, .ff-help-link:focus-visible { outline: 2px solid #bd7658; outline-offset: 3px; }
+      .ff-dash-shell { display: grid; min-height: calc(100vh - 68px); grid-template-columns: 230px minmax(0, 1fr); }
+      .ff-dash-sidebar { padding: 28px 16px; border-right: 1px solid #e2ddd4; background: #fffefd; }
+      .ff-sidebar-label { margin: 0 12px 12px; color: #89928b; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+      .ff-side-nav { display: grid; gap: 5px; }
+      .ff-side-link { display: flex; min-height: 42px; align-items: center; gap: 11px; padding: 0 12px; border-radius: 10px; color: #5f6d66; font-size: 12px; font-weight: 600; text-decoration: none; }
+      .ff-side-link:hover { background: #f5f3ed; color: #183d39; }
+      .ff-side-link[aria-current="page"] { background: #eaf0e9; color: #183d39; }
+      .ff-side-mark { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #d5dfd6; border-radius: 7px; color: #42736b; font-size: 9px; }
+      .ff-sidebar-note { margin: 34px 8px 0; padding: 14px; border: 1px solid #e4e0d7; border-radius: 13px; color: #718078; font-size: 10px; line-height: 1.6; }
+      .ff-sidebar-note strong { display: block; margin-bottom: 4px; color: #40574f; }
+      .ff-dash-main { width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 54px) 60px; }
+      .ff-dash-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+      .ff-dash-eyebrow { color: #987154; font-size: 9px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; }
+      .ff-dash-heading h1 { margin: 8px 0 5px; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.055em; }
+      .ff-dash-heading p { margin: 0; color: #6b7972; font-size: 12px; line-height: 1.6; }
+      .ff-dash-date { color: #78847d; font-size: 10px; white-space: nowrap; }
+      .ff-demo-alert { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; padding: 13px 15px; border: 1px solid #e5dfd2; border-radius: 12px; background: #fbf8ef; color: #75684f; font-size: 11px; line-height: 1.55; }
+      .ff-alert-mark { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: #efe7d5; font-size: 11px; font-weight: 700; }
+      .ff-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 34px; }
+      .ff-stat-card { padding: 18px 19px; border: 1px solid #e4e0d7; border-radius: 15px; background: #fffefd; }
+      .ff-stat-label { color: #7b8780; font-size: 10px; }
+      .ff-stat-value { margin-top: 10px; color: #183d39; font-size: 26px; font-weight: 700; letter-spacing: -0.05em; }
+      .ff-stat-caption { margin-top: 3px; color: #89928b; font-size: 9px; }
+      .ff-dash-section { margin-top: 32px; scroll-margin-top: 90px; }
+      .ff-section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+      .ff-section-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.035em; }
+      .ff-section-title p { margin: 4px 0 0; color: #78847d; font-size: 10px; }
+      .ff-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .ff-gallery-card { overflow: hidden; border: 1px solid #e3dfd6; border-radius: 16px; background: #fffefd; }
+      .ff-gallery-card > img { display: block; width: 100%; height: clamp(150px, 18vw, 215px); object-fit: cover; }
+      .ff-gallery-copy { padding: 14px 15px 15px; }
+      .ff-gallery-kicker { color: #987154; font-size: 8px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      .ff-gallery-copy h3 { margin: 7px 0 5px; font-size: 14px; letter-spacing: -0.02em; }
+      .ff-gallery-copy p { margin: 0; color: #78847d; font-size: 10px; }
+      .ff-gallery-link { display: inline-flex; margin-top: 13px; color: #315f58; font-size: 10px; font-weight: 700; text-decoration: none; }
+      .ff-gallery-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .ff-moment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .ff-moment { overflow: hidden; border: 1px solid #e3dfd6; border-radius: 12px; background: #fffefd; }
+      .ff-moment img { display: block; width: 100%; height: clamp(120px, 15vw, 175px); object-fit: cover; }
+      .ff-moment figcaption { padding: 9px 10px; color: #6b7972; font-size: 9px; }
+      .ff-help-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; border-radius: 15px; background: #183d39; color: #f8f5ee; }
+      .ff-help-card p { margin: 4px 0 0; color: rgba(248, 245, 238, 0.72); font-size: 10px; line-height: 1.5; }
+      .ff-help-link { padding: 9px 13px; border: 1px solid rgba(248, 245, 238, 0.5); border-radius: 999px; color: #fffefd; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .ff-help-link:hover { background: rgba(255, 255, 255, 0.1); }
+      .ff-dash-footer { margin-top: 28px; color: #89928b; font-size: 9px; text-align: center; }
+      @media (max-width: 980px) { .ff-dash-shell { grid-template-columns: 190px minmax(0, 1fr); } .ff-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ff-moment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 720px) { .ff-dash-shell { grid-template-columns: 1fr; } .ff-dash-sidebar { padding: 10px 14px; border-right: 0; border-bottom: 1px solid #e2ddd4; } .ff-sidebar-label, .ff-sidebar-note { display: none; } .ff-side-nav { display: flex; gap: 5px; overflow-x: auto; } .ff-side-link { min-width: max-content; min-height: 38px; padding: 0 10px; font-size: 10px; } .ff-side-mark { display: none; } .ff-dash-heading { align-items: flex-start; flex-direction: column; } .ff-stat-grid { grid-template-columns: 1fr 1fr; } .ff-stat-card:last-child { grid-column: 1 / -1; } }
+      @media (max-width: 480px) { .ff-demo-badge { padding: 6px 8px; font-size: 8px; } .ff-dash-user { gap: 9px; } .ff-dash-exit { font-size: 10px; } .ff-dash-main { padding-inline: 14px; } .ff-gallery-grid { grid-template-columns: 1fr; } .ff-gallery-card > img { height: 205px; } .ff-moment-grid { gap: 8px; } .ff-help-card { align-items: flex-start; flex-direction: column; } }
+      @media (prefers-reduced-motion: reduce) { .ff-gallery-link, .ff-help-link { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body class="ff-dashboard-page">
+    <header class="ff-dash-topbar">
+      <a class="ff-dash-brand" href="fotofalls.html"><img src="images/fotofalls-logo.jpg" alt="" />FotoFalls</a>
+      <div class="ff-dash-user">
+        <span class="ff-demo-badge">Sample dashboard</span>
+        <a class="ff-dash-exit" href="fotofalls-login.html">Exit preview</a>
+      </div>
+    </header>
+    <div class="ff-dash-shell">
+      <aside class="ff-dash-sidebar" aria-label="Customer dashboard navigation">
+        <p class="ff-sidebar-label">YOUR SPACE</p>
+        <nav class="ff-side-nav">
+          <a class="ff-side-link" href="#overview" aria-current="page"><span class="ff-side-mark" aria-hidden="true">01</span>Overview</a>
+          <a class="ff-side-link" href="#galleries"><span class="ff-side-mark" aria-hidden="true">02</span>My galleries</a>
+          <a class="ff-side-link" href="#moments"><span class="ff-side-mark" aria-hidden="true">03</span>Saved moments</a>
+          <a class="ff-side-link" href="#help"><span class="ff-side-mark" aria-hidden="true">04</span>Help & contact</a>
+        </nav>
+        <div class="ff-sidebar-note"><strong>Demo account</strong>These sample galleries are here to show how a FotoFalls customer space could feel.</div>
+      </aside>
+      <main class="ff-dash-main" id="overview">
+        <div class="ff-dash-heading">
+          <div>
+            <span class="ff-dash-eyebrow">YOUR FOTOFALLS SPACE</span>
+            <h1>Hello, Alex.</h1>
+            <p>A little home for the celebrations and moments you want to keep.</p>
+          </div>
+          <span class="ff-dash-date">CUSTOMER PREVIEW</span>
+        </div>
+        <div class="ff-demo-alert" role="note">
+          <span class="ff-alert-mark" aria-hidden="true">i</span>
+          <span><strong>Illustrative demo only.</strong> Nothing here is connected to an account; all galleries, numbers, and images are sample content.</span>
+        </div>
+        <section class="ff-stat-grid" aria-label="Sample gallery summary">
+          <article class="ff-stat-card"><div class="ff-stat-label">Sample galleries</div><div class="ff-stat-value">02</div><div class="ff-stat-caption">Illustrative collections</div></article>
+          <article class="ff-stat-card"><div class="ff-stat-label">Saved moments</div><div class="ff-stat-value">08</div><div class="ff-stat-caption">Sample photos only</div></article>
+          <article class="ff-stat-card"><div class="ff-stat-label">Your next step</div><div class="ff-stat-value">Share</div><div class="ff-stat-caption">Real event sharing is not active</div></article>
+        </section>
+        <section class="ff-dash-section" id="galleries" aria-labelledby="ff-galleries-title">
+          <div class="ff-section-title">
+            <div><h2 id="ff-galleries-title">Your galleries</h2><p>A preview of event collections gathered in one place.</p></div>
+          </div>
+          <div class="ff-gallery-grid">
+            <article class="ff-gallery-card">
+              <img src="images/3sstudio-wedding.jpg" alt="Illustrative sample wedding photo" loading="lazy" />
+              <div class="ff-gallery-copy"><span class="ff-gallery-kicker">Sample gallery · Wedding</span><h3>A day to remember</h3><p>WE.3SSTUDIO sample collection</p><a class="ff-gallery-link" href="#moments">See sample moments <span aria-hidden="true">&nbsp;→</span></a></div>
+            </article>
+            <article class="ff-gallery-card">
+              <img src="images/portrait-02.jpg" alt="Illustrative sample celebration portrait" loading="lazy" />
+              <div class="ff-gallery-copy"><span class="ff-gallery-kicker">Sample gallery · Celebration</span><h3>Time together</h3><p>Illustrative FotoFalls collection</p><a class="ff-gallery-link" href="#moments">See sample moments <span aria-hidden="true">&nbsp;→</span></a></div>
+            </article>
+          </div>
+        </section>
+        <section class="ff-dash-section" id="moments" aria-labelledby="ff-moments-title">
+          <div class="ff-section-title">
+            <div><h2 id="ff-moments-title">Saved moments</h2><p>Sample photos shown to preview a personal highlights area.</p></div>
+          </div>
+          <div class="ff-moment-grid">
+            <figure class="ff-moment"><img src="images/portrait-01.jpg" alt="Illustrative sample portrait one" loading="lazy" /><figcaption>Sample moment · 01</figcaption></figure>
+            <figure class="ff-moment"><img src="images/portrait-02.jpg" alt="Illustrative sample portrait two" loading="lazy" /><figcaption>Sample moment · 02</figcaption></figure>
+            <figure class="ff-moment"><img src="images/portrait-03.jpg" alt="Illustrative sample portrait three" loading="lazy" /><figcaption>Sample moment · 03</figcaption></figure>
+            <figure class="ff-moment"><img src="images/portrait-04.jpg" alt="Illustrative sample portrait four" loading="lazy" /><figcaption>Sample moment · 04</figcaption></figure>
+          </div>
+        </section>
+        <section class="ff-dash-section" id="help" aria-label="Help and contact">
+          <div class="ff-help-card">
+            <div><strong>Want to know more about FotoFalls?</strong><p>Talk to WE. about the product concept and future event galleries.</p></div>
+            <a class="ff-help-link" href="contact.html">Contact the team</a>
+          </div>
+        </section>
+        <footer class="ff-dash-footer">FotoFalls customer dashboard · visual prototype by WE. The Art House</footer>
+      </main>
+    </div>
+  </body>
+</html>
