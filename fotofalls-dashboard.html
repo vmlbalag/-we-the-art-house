@@ -3,144 +3,208 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Your moments | FotoFalls Demo</title>
-    <meta name="description" content="Preview the FotoFalls customer dashboard with illustrative sample galleries." />
+    <title>FotoFalls Studio | Dashboard Preview</title>
+    <meta name="description" content="Preview the FotoFalls studio dashboard and its event, gallery, analytics, and workflow sections." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <style>
-      .ff-dashboard-page { min-height: 100vh; background: #f6f5f0; color: #172421; }
-      .ff-dash-topbar { position: sticky; z-index: 3; top: 0; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px clamp(18px, 3vw, 42px); border-bottom: 1px solid #e2ddd4; background: rgba(255, 254, 253, 0.96); }
-      .ff-dash-brand { display: inline-flex; align-items: center; gap: 10px; color: #172421; font-size: 14px; font-weight: 700; text-decoration: none; }
-      .ff-dash-brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
-      .ff-dash-user { display: flex; align-items: center; gap: 14px; }
-      .ff-demo-badge { padding: 7px 10px; border: 1px solid #dbe5dc; border-radius: 999px; background: #eef4ed; color: #315f58; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-      .ff-dash-exit { color: #52645c; font-size: 11px; font-weight: 600; text-decoration: none; }
-      .ff-dash-exit:hover { color: #183d39; text-decoration: underline; text-underline-offset: 4px; }
-      .ff-dash-exit:focus-visible, .ff-side-link:focus-visible, .ff-gallery-link:focus-visible, .ff-help-link:focus-visible { outline: 2px solid #bd7658; outline-offset: 3px; }
-      .ff-dash-shell { display: grid; min-height: calc(100vh - 68px); grid-template-columns: 230px minmax(0, 1fr); }
-      .ff-dash-sidebar { padding: 28px 16px; border-right: 1px solid #e2ddd4; background: #fffefd; }
-      .ff-sidebar-label { margin: 0 12px 12px; color: #89928b; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
-      .ff-side-nav { display: grid; gap: 5px; }
-      .ff-side-link { display: flex; min-height: 42px; align-items: center; gap: 11px; padding: 0 12px; border-radius: 10px; color: #5f6d66; font-size: 12px; font-weight: 600; text-decoration: none; }
-      .ff-side-link:hover { background: #f5f3ed; color: #183d39; }
-      .ff-side-link[aria-current="page"] { background: #eaf0e9; color: #183d39; }
-      .ff-side-mark { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #d5dfd6; border-radius: 7px; color: #42736b; font-size: 9px; }
-      .ff-sidebar-note { margin: 34px 8px 0; padding: 14px; border: 1px solid #e4e0d7; border-radius: 13px; color: #718078; font-size: 10px; line-height: 1.6; }
-      .ff-sidebar-note strong { display: block; margin-bottom: 4px; color: #40574f; }
-      .ff-dash-main { width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 54px) 60px; }
-      .ff-dash-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
-      .ff-dash-eyebrow { color: #987154; font-size: 9px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; }
-      .ff-dash-heading h1 { margin: 8px 0 5px; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.055em; }
-      .ff-dash-heading p { margin: 0; color: #6b7972; font-size: 12px; line-height: 1.6; }
-      .ff-dash-date { color: #78847d; font-size: 10px; white-space: nowrap; }
-      .ff-demo-alert { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; padding: 13px 15px; border: 1px solid #e5dfd2; border-radius: 12px; background: #fbf8ef; color: #75684f; font-size: 11px; line-height: 1.55; }
-      .ff-alert-mark { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: #efe7d5; font-size: 11px; font-weight: 700; }
-      .ff-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 34px; }
-      .ff-stat-card { padding: 18px 19px; border: 1px solid #e4e0d7; border-radius: 15px; background: #fffefd; }
-      .ff-stat-label { color: #7b8780; font-size: 10px; }
-      .ff-stat-value { margin-top: 10px; color: #183d39; font-size: 26px; font-weight: 700; letter-spacing: -0.05em; }
-      .ff-stat-caption { margin-top: 3px; color: #89928b; font-size: 9px; }
-      .ff-dash-section { margin-top: 32px; scroll-margin-top: 90px; }
-      .ff-section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-      .ff-section-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.035em; }
-      .ff-section-title p { margin: 4px 0 0; color: #78847d; font-size: 10px; }
-      .ff-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-      .ff-gallery-card { overflow: hidden; border: 1px solid #e3dfd6; border-radius: 16px; background: #fffefd; }
-      .ff-gallery-card > img { display: block; width: 100%; height: clamp(150px, 18vw, 215px); object-fit: cover; }
-      .ff-gallery-copy { padding: 14px 15px 15px; }
-      .ff-gallery-kicker { color: #987154; font-size: 8px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-      .ff-gallery-copy h3 { margin: 7px 0 5px; font-size: 14px; letter-spacing: -0.02em; }
-      .ff-gallery-copy p { margin: 0; color: #78847d; font-size: 10px; }
-      .ff-gallery-link { display: inline-flex; margin-top: 13px; color: #315f58; font-size: 10px; font-weight: 700; text-decoration: none; }
-      .ff-gallery-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-      .ff-moment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-      .ff-moment { overflow: hidden; border: 1px solid #e3dfd6; border-radius: 12px; background: #fffefd; }
-      .ff-moment img { display: block; width: 100%; height: clamp(120px, 15vw, 175px); object-fit: cover; }
-      .ff-moment figcaption { padding: 9px 10px; color: #6b7972; font-size: 9px; }
-      .ff-help-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; border-radius: 15px; background: #183d39; color: #f8f5ee; }
-      .ff-help-card p { margin: 4px 0 0; color: rgba(248, 245, 238, 0.72); font-size: 10px; line-height: 1.5; }
-      .ff-help-link { padding: 9px 13px; border: 1px solid rgba(248, 245, 238, 0.5); border-radius: 999px; color: #fffefd; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-      .ff-help-link:hover { background: rgba(255, 255, 255, 0.1); }
-      .ff-dash-footer { margin-top: 28px; color: #89928b; font-size: 9px; text-align: center; }
-      @media (max-width: 980px) { .ff-dash-shell { grid-template-columns: 190px minmax(0, 1fr); } .ff-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ff-moment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 720px) { .ff-dash-shell { grid-template-columns: 1fr; } .ff-dash-sidebar { padding: 10px 14px; border-right: 0; border-bottom: 1px solid #e2ddd4; } .ff-sidebar-label, .ff-sidebar-note { display: none; } .ff-side-nav { display: flex; gap: 5px; overflow-x: auto; } .ff-side-link { min-width: max-content; min-height: 38px; padding: 0 10px; font-size: 10px; } .ff-side-mark { display: none; } .ff-dash-heading { align-items: flex-start; flex-direction: column; } .ff-stat-grid { grid-template-columns: 1fr 1fr; } .ff-stat-card:last-child { grid-column: 1 / -1; } }
-      @media (max-width: 480px) { .ff-demo-badge { padding: 6px 8px; font-size: 8px; } .ff-dash-user { gap: 9px; } .ff-dash-exit { font-size: 10px; } .ff-dash-main { padding-inline: 14px; } .ff-gallery-grid { grid-template-columns: 1fr; } .ff-gallery-card > img { height: 205px; } .ff-moment-grid { gap: 8px; } .ff-help-card { align-items: flex-start; flex-direction: column; } }
-      @media (prefers-reduced-motion: reduce) { .ff-gallery-link, .ff-help-link { scroll-behavior: auto; } }
+      .ff-dashboard-page { min-height: 100vh; background: #f5f4ef; color: #172421; }
+      .ff-appbar { position: sticky; z-index: 5; top: 0; display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: 16px; padding: 8px clamp(14px, 2vw, 28px); border-bottom: 1px solid #e3e0d8; background: rgba(255, 254, 253, 0.97); }
+      .ff-app-brand { display: flex; flex: 0 0 190px; align-items: center; gap: 10px; color: #172421; font-size: 15px; font-weight: 800; text-decoration: none; }
+      .ff-app-brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+      .ff-app-notice { overflow: hidden; max-width: 430px; padding: 8px 13px; border: 1px solid #f0dfc8; border-radius: 999px; background: #fff8eb; color: #8a6743; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+      .ff-app-tools { display: flex; align-items: center; gap: 13px; }
+      .ff-app-meter { color: #66756d; font-size: 9px; white-space: nowrap; }
+      .ff-upgrade { padding: 9px 14px; border-radius: 999px; background: #183d39; color: #fffefd; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .ff-upgrade:hover { background: #315f58; }
+      .ff-avatar { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: #dce8df; color: #315f58; font-size: 9px; font-weight: 800; text-decoration: none; }
+      .ff-appbar a:focus-visible, .ff-menu-link:focus-visible, .ff-range-button:focus-visible, .ff-feature-link:focus-visible { outline: 2px solid #bd7658; outline-offset: 3px; }
+      .ff-dashboard-layout { display: grid; min-height: calc(100vh - 62px); grid-template-columns: 220px minmax(0, 1fr); }
+      .ff-sidebar { position: sticky; top: 62px; align-self: start; height: calc(100vh - 62px); overflow-y: auto; padding: 18px 12px; border-right: 1px solid #e3e0d8; background: #fffefd; }
+      .ff-sidebar-label { margin: 8px 12px 12px; color: #919991; font-size: 8px; font-weight: 800; letter-spacing: 0.16em; }
+      .ff-menu { display: grid; gap: 4px; }
+      .ff-menu-link { display: flex; min-height: 38px; align-items: center; gap: 10px; padding: 0 10px; border-radius: 10px; color: #65726b; font-size: 11px; font-weight: 600; text-decoration: none; }
+      .ff-menu-link:hover { background: #f5f3ed; color: #183d39; }
+      .ff-menu-link[aria-current="page"] { background: #edf2eb; color: #183d39; }
+      .ff-menu-mark { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border: 1px solid #e6e2d9; border-radius: 7px; color: #75867b; font-size: 7px; font-weight: 800; }
+      .ff-menu-tag { margin-left: auto; padding: 3px 5px; border-radius: 999px; background: #f5e7cc; color: #916a3e; font-size: 7px; font-weight: 800; letter-spacing: 0.05em; }
+      .ff-dash-main { width: 100%; max-width: 1500px; margin: 0 auto; padding: clamp(18px, 2.4vw, 32px) clamp(16px, 2.8vw, 40px) 55px; }
+      .ff-preview-label { display: inline-flex; align-items: center; gap: 7px; color: #8c7151; font-size: 8px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+      .ff-preview-label::before { width: 6px; height: 6px; border-radius: 50%; background: #bd7658; content: ""; }
+      .ff-welcome { display: grid; min-height: 170px; grid-template-columns: minmax(0, 1.05fr) minmax(250px, 0.95fr); align-items: center; gap: 20px; margin-bottom: 22px; padding: clamp(20px, 3vw, 32px); overflow: hidden; border: 1px solid #e0e8df; border-radius: 20px; background: linear-gradient(110deg, #eaf3ed 0%, #f8f6ef 62%, #e6efe2 100%); }
+      .ff-welcome h1 { margin: 9px 0 8px; font-size: clamp(25px, 3vw, 36px); letter-spacing: -0.055em; }
+      .ff-welcome p { max-width: 54ch; margin: 0; color: #65746c; font-size: 11px; line-height: 1.65; }
+      .ff-welcome-visual { display: grid; gap: 8px; max-width: 420px; justify-self: end; width: 100%; }
+      .ff-inbox-line { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid rgba(207, 218, 206, 0.8); border-radius: 11px; background: rgba(255, 254, 253, 0.88); color: #53645e; font-size: 9px; }
+      .ff-inbox-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #bd7658; }
+      .ff-inbox-line:nth-child(2) .ff-inbox-dot { background: #588a72; }
+      .ff-inbox-line:nth-child(3) .ff-inbox-dot { background: #8c9a9b; }
+      .ff-inbox-line small { margin-left: auto; color: #8c9690; font-size: 7px; }
+      .ff-preview-banner { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 22px; padding: 11px 13px; border: 1px solid #e9e1d3; border-radius: 11px; background: #fffaf0; color: #78694f; font-size: 9px; line-height: 1.55; }
+      .ff-preview-banner strong { color: #5f513b; }
+      .ff-panel { margin-top: 21px; padding: 15px; border: 1px solid #e2dfd7; border-radius: 15px; background: #fffefd; scroll-margin-top: 78px; }
+      .ff-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+      .ff-panel-title { display: flex; align-items: center; gap: 9px; }
+      .ff-panel-icon { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #f7ebd2; color: #8e6d3e; font-size: 9px; font-weight: 800; }
+      .ff-panel-heading h2 { margin: 0; font-size: 14px; letter-spacing: -0.02em; }
+      .ff-panel-heading p { margin: 3px 0 0; color: #7a867f; font-size: 9px; }
+      .ff-range { display: flex; gap: 3px; padding: 3px; border: 1px solid #eeeae2; border-radius: 999px; }
+      .ff-range-button { padding: 5px 8px; border: 0; border-radius: 999px; background: transparent; color: #758078; cursor: pointer; font: inherit; font-size: 8px; }
+      .ff-range-button[aria-pressed="true"] { background: #183d39; color: #fffefd; }
+      .ff-analytics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .ff-metric { min-height: 76px; padding: 11px; border: 1px solid #ebe8e1; border-radius: 9px; }
+      .ff-metric-label { color: #69766f; font-size: 8px; font-weight: 600; }
+      .ff-metric-value { margin-top: 6px; color: #192b26; font-size: 20px; font-weight: 700; letter-spacing: -0.04em; }
+      .ff-metric-caption { margin-top: 3px; color: #929991; font-size: 7px; }
+      .ff-store-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+      .ff-store-grid .ff-metric { min-height: 68px; }
+      .ff-store-grid .ff-metric-value { font-size: 16px; }
+      .ff-event-list { display: grid; gap: 8px; }
+      .ff-event-row { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 8px; border: 1px solid #ebe8e1; border-radius: 10px; }
+      .ff-event-row img { width: 66px; height: 48px; border-radius: 7px; object-fit: cover; }
+      .ff-event-row h3 { margin: 0 0 4px; font-size: 10px; }
+      .ff-event-row p { margin: 0; color: #7c8780; font-size: 8px; }
+      .ff-event-status { padding: 5px 8px; border-radius: 999px; background: #edf2eb; color: #526b5b; font-size: 7px; font-weight: 800; white-space: nowrap; }
+      .ff-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 21px; }
+      .ff-feature-card { min-height: 115px; padding: 14px; border: 1px solid #e8e4dc; border-radius: 11px; background: #fffefd; scroll-margin-top: 78px; }
+      .ff-feature-card h2 { margin: 0 0 6px; font-size: 11px; }
+      .ff-feature-card p { margin: 0; color: #758078; font-size: 9px; line-height: 1.6; }
+      .ff-feature-state { display: inline-flex; margin-top: 10px; padding: 4px 7px; border-radius: 999px; background: #f5f1e8; color: #88734e; font-size: 7px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .ff-feature-link { display: inline-flex; margin-top: 10px; color: #315f58; font-size: 8px; font-weight: 700; text-decoration: none; }
+      .ff-feature-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .ff-dash-footer { padding: 20px 0 0; color: #929991; font-size: 8px; text-align: center; }
+      @media (max-width: 1060px) { .ff-app-brand { flex-basis: auto; } .ff-app-notice { max-width: 280px; } .ff-app-meter.storage { display: none; } .ff-store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 780px) { .ff-appbar { flex-wrap: wrap; } .ff-app-notice { order: 3; width: 100%; max-width: none; } .ff-dashboard-layout { grid-template-columns: 1fr; } .ff-sidebar { position: sticky; top: 102px; z-index: 4; height: auto; overflow-x: auto; overflow-y: hidden; padding: 8px 10px; border-right: 0; border-bottom: 1px solid #e3e0d8; } .ff-sidebar-label { display: none; } .ff-menu { display: flex; width: max-content; gap: 4px; } .ff-menu-link { min-height: 34px; padding: 0 9px; white-space: nowrap; } .ff-menu-mark { display: none; } .ff-menu-tag { margin-left: 1px; } .ff-dash-main { padding-top: 16px; } .ff-welcome { grid-template-columns: 1fr; } .ff-welcome-visual { justify-self: stretch; max-width: none; } }
+      @media (max-width: 560px) { .ff-app-meter { display: none; } .ff-app-tools { gap: 8px; } .ff-upgrade { padding: 8px 10px; } .ff-welcome { padding: 20px; } .ff-analytics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ff-store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ff-feature-grid { grid-template-columns: 1fr; } .ff-panel { padding: 12px; } .ff-panel-heading { align-items: flex-start; flex-direction: column; } .ff-range { align-self: flex-end; } .ff-event-row { grid-template-columns: 54px minmax(0, 1fr); } .ff-event-row img { width: 54px; height: 44px; } .ff-event-status { grid-column: 2; justify-self: start; } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body class="ff-dashboard-page">
-    <header class="ff-dash-topbar">
-      <a class="ff-dash-brand" href="fotofalls.html"><img src="images/fotofalls-logo.jpg" alt="" />FotoFalls</a>
-      <div class="ff-dash-user">
-        <span class="ff-demo-badge">Sample dashboard</span>
-        <a class="ff-dash-exit" href="fotofalls-login.html">Exit preview</a>
+    <header class="ff-appbar">
+      <a class="ff-app-brand" href="fotofalls.html"><img src="images/fotofalls-logo.jpg" alt="" />FotoFalls <span aria-hidden="true">STUDIO</span></a>
+      <div class="ff-app-notice">Preview workspace · sample figures and feature controls only</div>
+      <div class="ff-app-tools">
+        <span class="ff-app-meter">◈ 3.30 demo credits</span>
+        <span class="ff-app-meter storage">▣ 10.5 GB / 100 GB sample</span>
+        <a class="ff-upgrade" href="#settings">Upgrade</a>
+        <a class="ff-avatar" href="#settings" aria-label="Open settings">FF</a>
       </div>
     </header>
-    <div class="ff-dash-shell">
-      <aside class="ff-dash-sidebar" aria-label="Customer dashboard navigation">
-        <p class="ff-sidebar-label">YOUR SPACE</p>
-        <nav class="ff-side-nav">
-          <a class="ff-side-link" href="#overview" aria-current="page"><span class="ff-side-mark" aria-hidden="true">01</span>Overview</a>
-          <a class="ff-side-link" href="#galleries"><span class="ff-side-mark" aria-hidden="true">02</span>My galleries</a>
-          <a class="ff-side-link" href="#moments"><span class="ff-side-mark" aria-hidden="true">03</span>Saved moments</a>
-          <a class="ff-side-link" href="#help"><span class="ff-side-mark" aria-hidden="true">04</span>Help & contact</a>
+    <div class="ff-dashboard-layout">
+      <aside class="ff-sidebar" aria-label="FotoFalls dashboard navigation">
+        <p class="ff-sidebar-label">WORKSPACE</p>
+        <nav class="ff-menu">
+          <a class="ff-menu-link" href="#home" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">HM</span>Home</a>
+          <a class="ff-menu-link" href="#events" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">EV</span>My Events</a>
+          <a class="ff-menu-link" href="#create-event" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">CE</span>Create Event</a>
+          <a class="ff-menu-link" href="#ai-culling" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">AI</span>AI Culling</a>
+          <a class="ff-menu-link" href="#one-qr" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">QR</span>One QR</a>
+          <a class="ff-menu-link" href="#whatsapp" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">WA</span>WhatsApp <span class="ff-menu-tag">BETA</span></a>
+          <a class="ff-menu-link" href="#analytics" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">AN</span>Analytics</a>
+          <a class="ff-menu-link" href="#beam" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">BM</span>Beam <span class="ff-menu-tag">NEW</span></a>
+          <a class="ff-menu-link" href="#store" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">ST</span>Store <span class="ff-menu-tag">NEW</span></a>
+          <a class="ff-menu-link" href="#refer" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">RE</span>Refer &amp; Earn</a>
+          <a class="ff-menu-link" href="#settings" data-dashboard-link><span class="ff-menu-mark" aria-hidden="true">SE</span>Settings</a>
         </nav>
-        <div class="ff-sidebar-note"><strong>Demo account</strong>These sample galleries are here to show how a FotoFalls customer space could feel.</div>
       </aside>
-      <main class="ff-dash-main" id="overview">
-        <div class="ff-dash-heading">
+      <main class="ff-dash-main">
+        <section id="home" class="ff-welcome" aria-labelledby="ff-welcome-title">
           <div>
-            <span class="ff-dash-eyebrow">YOUR FOTOFALLS SPACE</span>
-            <h1>Hello, Alex.</h1>
-            <p>A little home for the celebrations and moments you want to keep.</p>
+            <span class="ff-preview-label">FOTOFALLS WORKSPACE · DEMO</span>
+            <h1 id="ff-welcome-title">Your events, all in one place.</h1>
+            <p>A workspace concept for event galleries, guest sharing, and studio tools. The cards and actions below are illustrative and are not connected to accounts or services.</p>
           </div>
-          <span class="ff-dash-date">CUSTOMER PREVIEW</span>
-        </div>
-        <div class="ff-demo-alert" role="note">
-          <span class="ff-alert-mark" aria-hidden="true">i</span>
-          <span><strong>Illustrative demo only.</strong> Nothing here is connected to an account; all galleries, numbers, and images are sample content.</span>
-        </div>
-        <section class="ff-stat-grid" aria-label="Sample gallery summary">
-          <article class="ff-stat-card"><div class="ff-stat-label">Sample galleries</div><div class="ff-stat-value">02</div><div class="ff-stat-caption">Illustrative collections</div></article>
-          <article class="ff-stat-card"><div class="ff-stat-label">Saved moments</div><div class="ff-stat-value">08</div><div class="ff-stat-caption">Sample photos only</div></article>
-          <article class="ff-stat-card"><div class="ff-stat-label">Your next step</div><div class="ff-stat-value">Share</div><div class="ff-stat-caption">Real event sharing is not active</div></article>
-        </section>
-        <section class="ff-dash-section" id="galleries" aria-labelledby="ff-galleries-title">
-          <div class="ff-section-title">
-            <div><h2 id="ff-galleries-title">Your galleries</h2><p>A preview of event collections gathered in one place.</p></div>
-          </div>
-          <div class="ff-gallery-grid">
-            <article class="ff-gallery-card">
-              <img src="images/3sstudio-wedding.jpg" alt="Illustrative sample wedding photo" loading="lazy" />
-              <div class="ff-gallery-copy"><span class="ff-gallery-kicker">Sample gallery · Wedding</span><h3>A day to remember</h3><p>WE.3SSTUDIO sample collection</p><a class="ff-gallery-link" href="#moments">See sample moments <span aria-hidden="true">&nbsp;→</span></a></div>
-            </article>
-            <article class="ff-gallery-card">
-              <img src="images/portrait-02.jpg" alt="Illustrative sample celebration portrait" loading="lazy" />
-              <div class="ff-gallery-copy"><span class="ff-gallery-kicker">Sample gallery · Celebration</span><h3>Time together</h3><p>Illustrative FotoFalls collection</p><a class="ff-gallery-link" href="#moments">See sample moments <span aria-hidden="true">&nbsp;→</span></a></div>
-            </article>
+          <div class="ff-welcome-visual" aria-label="Sample inquiry previews">
+            <div class="ff-inbox-line"><span class="ff-inbox-dot" aria-hidden="true"></span>Sample wedding enquiry <small>DEMO</small></div>
+            <div class="ff-inbox-line"><span class="ff-inbox-dot" aria-hidden="true"></span>Gallery ready to share <small>PREVIEW</small></div>
+            <div class="ff-inbox-line"><span class="ff-inbox-dot" aria-hidden="true"></span>New event collection <small>DEMO</small></div>
           </div>
         </section>
-        <section class="ff-dash-section" id="moments" aria-labelledby="ff-moments-title">
-          <div class="ff-section-title">
-            <div><h2 id="ff-moments-title">Saved moments</h2><p>Sample photos shown to preview a personal highlights area.</p></div>
+        <p class="ff-preview-banner"><strong>Preview only.</strong> No event, AI, messaging, storage, QR, sales, or subscription service is active. All dashboard values and sample galleries are illustrative.</p>
+        <section id="analytics" class="ff-panel" aria-labelledby="ff-analytics-title">
+          <div class="ff-panel-heading">
+            <div class="ff-panel-title"><span class="ff-panel-icon" aria-hidden="true">AN</span><div><h2 id="ff-analytics-title">Gallery Delivery</h2><p id="ff-range-label">Sample engagement · last 30 days</p></div></div>
+            <div class="ff-range" role="group" aria-label="Analytics sample period">
+              <button class="ff-range-button" type="button" data-range="7" aria-pressed="false">7d</button>
+              <button class="ff-range-button" type="button" data-range="30" aria-pressed="true">30d</button>
+              <button class="ff-range-button" type="button" data-range="90" aria-pressed="false">90d</button>
+            </div>
           </div>
-          <div class="ff-moment-grid">
-            <figure class="ff-moment"><img src="images/portrait-01.jpg" alt="Illustrative sample portrait one" loading="lazy" /><figcaption>Sample moment · 01</figcaption></figure>
-            <figure class="ff-moment"><img src="images/portrait-02.jpg" alt="Illustrative sample portrait two" loading="lazy" /><figcaption>Sample moment · 02</figcaption></figure>
-            <figure class="ff-moment"><img src="images/portrait-03.jpg" alt="Illustrative sample portrait three" loading="lazy" /><figcaption>Sample moment · 03</figcaption></figure>
-            <figure class="ff-moment"><img src="images/portrait-04.jpg" alt="Illustrative sample portrait four" loading="lazy" /><figcaption>Sample moment · 04</figcaption></figure>
+          <div class="ff-analytics-grid">
+            <article class="ff-metric"><div class="ff-metric-label">Registrations</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Sample metric</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Gallery visits</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Sample metric</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Image views</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Sample metric</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Downloads</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Sample metric</div></article>
           </div>
         </section>
-        <section class="ff-dash-section" id="help" aria-label="Help and contact">
-          <div class="ff-help-card">
-            <div><strong>Want to know more about FotoFalls?</strong><p>Talk to WE. about the product concept and future event galleries.</p></div>
-            <a class="ff-help-link" href="contact.html">Contact the team</a>
+        <section id="store" class="ff-panel" aria-labelledby="ff-store-title">
+          <div class="ff-panel-heading"><div class="ff-panel-title"><span class="ff-panel-icon" aria-hidden="true">ST</span><div><h2 id="ff-store-title">Store &amp; Event Selling</h2><p>Sample metrics · selling tools are not connected</p></div></div><span class="ff-feature-state">Preview</span></div>
+          <div class="ff-store-grid">
+            <article class="ff-metric"><div class="ff-metric-label">Storage used</div><div class="ff-metric-value">—</div><div class="ff-metric-caption">No files stored</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Earning potential</div><div class="ff-metric-value">—</div><div class="ff-metric-caption">Not calculated</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Events sold</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Demo workspace</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Images sold</div><div class="ff-metric-value">0</div><div class="ff-metric-caption">Demo workspace</div></article>
+            <article class="ff-metric"><div class="ff-metric-label">Revenue earned</div><div class="ff-metric-value">—</div><div class="ff-metric-caption">No sales connected</div></article>
           </div>
         </section>
-        <footer class="ff-dash-footer">FotoFalls customer dashboard · visual prototype by WE. The Art House</footer>
+        <section id="events" class="ff-panel" aria-labelledby="ff-events-title">
+          <div class="ff-panel-heading"><div class="ff-panel-title"><span class="ff-panel-icon" aria-hidden="true">EV</span><div><h2 id="ff-events-title">My Events</h2><p>Illustrative gallery cards using sample WE. photos</p></div></div><a class="ff-feature-link" href="#create-event">Create event preview →</a></div>
+          <div class="ff-event-list">
+            <article class="ff-event-row"><img src="images/3sstudio-wedding.jpg" alt="Sample wedding photo for a demo event" loading="lazy" /><div><h3>Wedding celebration · Sample</h3><p>Demo event · Gallery features unavailable</p></div><span class="ff-event-status">PREVIEW</span></article>
+            <article class="ff-event-row"><img src="images/portrait-02.jpg" alt="Sample portrait for a demo event" loading="lazy" /><div><h3>Family moments · Sample</h3><p>Demo event · Gallery features unavailable</p></div><span class="ff-event-status">PREVIEW</span></article>
+          </div>
+        </section>
+        <section class="ff-feature-grid" aria-label="FotoFalls workspace options">
+          <article id="create-event" class="ff-feature-card"><h2>Create Event</h2><p>Event setup and gallery creation are not connected in this preview.</p><span class="ff-feature-state">Coming later</span></article>
+          <article id="ai-culling" class="ff-feature-card"><h2>AI Culling</h2><p>Photo selection and editing tools are a concept only; no images are processed.</p><span class="ff-feature-state">Not active</span></article>
+          <article id="one-qr" class="ff-feature-card"><h2>One QR</h2><p>Event QR creation and guest access need a gallery service to be connected.</p><span class="ff-feature-state">Not active</span></article>
+          <article id="whatsapp" class="ff-feature-card"><h2>WhatsApp · Beta</h2><p>Messaging or notifications are not configured in this sample dashboard.</p><span class="ff-feature-state">Not connected</span></article>
+          <article id="beam" class="ff-feature-card"><h2>Beam</h2><p>Camera-to-gallery transfer is not available in the FotoFalls preview.</p><span class="ff-feature-state">Coming later</span></article>
+          <article id="refer" class="ff-feature-card"><h2>Refer &amp; Earn</h2><p>Referral tracking and rewards are not available in this concept.</p><span class="ff-feature-state">Not active</span></article>
+          <article id="settings" class="ff-feature-card"><h2>Settings &amp; plan</h2><p>Account, storage, subscription, and upgrade settings are visual placeholders only.</p><span class="ff-feature-state">Preview only</span><a class="ff-feature-link" href="fotofalls-login.html">Exit dashboard preview →</a></article>
+        </section>
+        <footer class="ff-dash-footer">FotoFalls workspace concept · WE. The Art House · All dashboard data shown is illustrative</footer>
       </main>
     </div>
+    <script>
+      const dashboardLinks = document.querySelectorAll('[data-dashboard-link]');
+      const updateCurrentLink = () => {
+        const currentHash = window.location.hash || '#home';
+        dashboardLinks.forEach((link) => {
+          if (link.getAttribute('href') === currentHash) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      dashboardLinks.forEach((link) => link.addEventListener('click', () => {
+        dashboardLinks.forEach((dashboardLink) => {
+          if (dashboardLink === link) {
+            dashboardLink.setAttribute('aria-current', 'page');
+          } else {
+            dashboardLink.removeAttribute('aria-current');
+          }
+        });
+        if (window.matchMedia('(max-width: 780px)').matches) {
+          link.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }));
+      window.addEventListener('hashchange', updateCurrentLink);
+      updateCurrentLink();
+
+      const rangeLabel = document.getElementById('ff-range-label');
+      document.querySelectorAll('[data-range]').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('[data-range]').forEach((rangeButton) => {
+            rangeButton.setAttribute('aria-pressed', String(rangeButton === button));
+          });
+          rangeLabel.textContent = `Sample engagement · last ${button.dataset.range} days`;
+        });
+      });
+    </script>
   </body>
 </html>
