@@ -49,11 +49,17 @@
         background: var(--card);
         border: 1px solid var(--line);
       }
-      .frame-sample img {
+      .photo-slot.has-img.frame-sample img {
         object-fit: contain;
         padding: 8px;
         background: var(--bg-alt);
       }
+      .frame-stock-note, .sample-image-credit {
+        margin: 8px 0 0;
+        color: var(--mute);
+        font-size: 11px;
+      }
+      .sample-image-credit a { text-decoration: underline; text-underline-offset: 2px; }
       @media (max-width: 900px) { .frame-price-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 560px) {
         .frame-price-grid { grid-template-columns: 1fr; }
@@ -127,6 +133,7 @@
         <div class="wrap">
           <span class="eyebrow">WE.FRAMES WORKS</span>
           <h2 style="font-size:clamp(30px,3.6vw,46px);">Frames &amp; gifts</h2>
+          <p class="frame-stock-note">Resin and gift photos are illustrative stock examples, not WE. product photography.</p>
           <div class="work-grid">
             <div class="work-tile">
               <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-2.jpg" alt="Sample family photo displayed in a white frame" loading="lazy" decoding="async" /></div>
@@ -134,14 +141,16 @@
               <p>From ₹499 + GST (18%)</p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-3.jpg" alt="Sample collage photo displayed in a black frame" loading="lazy" decoding="async" /></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/resin-art-example.jpg" alt="Illustrative resin art with dried flowers and leaves in a clear frame" loading="lazy" decoding="async" /></div>
               <h3>Resin Frames</h3>
               <p>Preserved keepsakes &amp; gifts · + GST (18%)</p>
+              <p class="sample-image-credit">Illustrative photo · <a href="https://www.pexels.com/photo/resin-wall-art-with-flower-design-10753701/" target="_blank" rel="noopener noreferrer">Merve Bayar / Pexels</a></p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-1.jpg" alt="Sample wedding portrait displayed in a dark frame" loading="lazy" decoding="async" /></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/gift-frame-example.jpg" alt="Illustrative personalized photo gift with a heart-shaped family frame and gift bag" loading="lazy" decoding="async" /></div>
               <h3>Custom Gifts</h3>
               <p>Personalized picture gifts · + GST (18%)</p>
+              <p class="sample-image-credit">Illustrative photo · <a href="https://www.pexels.com/photo/photo-frame-with-photos-for-mom-7764473/" target="_blank" rel="noopener noreferrer">RDNE Stock project / Pexels</a></p>
             </div>
           </div>
         </div>
