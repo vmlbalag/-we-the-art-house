@@ -32,6 +32,7 @@
       .fp-price { font-size: 28px; font-weight: 700; color: var(--ink); }
       .fp-gst { font-size: 12px; color: var(--mute); font-weight: 500; }
       .fp-note { margin: 20px 0 0; font-size: 13px; color: var(--mute); }
+      .work-tile { min-width: 0; }
       .frame-sample-gallery {
         position: absolute;
         inset: 24px;
@@ -54,17 +55,32 @@
         padding: 8px;
         background: var(--bg-alt);
       }
-      .frame-stock-note, .sample-image-credit {
-        margin: 8px 0 0;
-        color: var(--mute);
-        font-size: 11px;
+      .gift-sample-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        background: var(--bg-alt);
       }
-      .sample-image-credit a { text-decoration: underline; text-underline-offset: 2px; }
+      .photo-slot.has-img.gift-sample-pair img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        object-fit: contain;
+        padding: 4px;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
       @media (max-width: 900px) { .frame-price-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 560px) {
         .frame-price-grid { grid-template-columns: 1fr; }
         .frame-sample-gallery { inset: 16px; gap: 8px; }
         .frame-sample-gallery img, .frame-sample img { padding: 4px; }
+        .gift-sample-pair { gap: 4px; padding: 4px; }
+        .photo-slot.has-img.gift-sample-pair img { padding: 2px; }
       }
     </style>
   </head>
@@ -133,7 +149,6 @@
         <div class="wrap">
           <span class="eyebrow">WE.FRAMES WORKS</span>
           <h2 style="font-size:clamp(30px,3.6vw,46px);">Frames &amp; gifts</h2>
-          <p class="frame-stock-note">Resin and gift photos are illustrative stock examples, not WE. product photography.</p>
           <div class="work-grid">
             <div class="work-tile">
               <div class="photo-slot has-img frame-sample"><img src="images/frame-sample-2.jpg" alt="Sample family photo displayed in a white frame" loading="lazy" decoding="async" /></div>
@@ -141,16 +156,17 @@
               <p>From ₹499 + GST (18%)</p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot has-img frame-sample"><img src="images/resin-art-example.jpg" alt="Illustrative resin art with dried flowers and leaves in a clear frame" loading="lazy" decoding="async" /></div>
+              <div class="photo-slot has-img frame-sample"><img src="images/resin-art-product.jpg" alt="Resin artwork with a wedding portrait and dried flowers embedded around it" loading="lazy" decoding="async" /></div>
               <h3>Resin Frames</h3>
               <p>Preserved keepsakes &amp; gifts · + GST (18%)</p>
-              <p class="sample-image-credit">Illustrative photo · <a href="https://www.pexels.com/photo/resin-wall-art-with-flower-design-10753701/" target="_blank" rel="noopener noreferrer">Merve Bayar / Pexels</a></p>
             </div>
             <div class="work-tile">
-              <div class="photo-slot has-img frame-sample"><img src="images/gift-frame-example.jpg" alt="Illustrative personalized photo gift with a heart-shaped family frame and gift bag" loading="lazy" decoding="async" /></div>
+              <div class="photo-slot has-img gift-sample-pair" role="group" aria-label="Custom gift samples">
+                <img src="images/gift-standee.jpg" alt="Personalized couple photo standee on a grass backdrop" loading="lazy" decoding="async" />
+                <img src="images/gift-acrylic-frame.jpg" alt="Illuminated acrylic wedding photo frame on a wooden base" loading="lazy" decoding="async" />
+              </div>
               <h3>Custom Gifts</h3>
               <p>Personalized picture gifts · + GST (18%)</p>
-              <p class="sample-image-credit">Illustrative photo · <a href="https://www.pexels.com/photo/photo-frame-with-photos-for-mom-7764473/" target="_blank" rel="noopener noreferrer">RDNE Stock project / Pexels</a></p>
             </div>
           </div>
         </div>
